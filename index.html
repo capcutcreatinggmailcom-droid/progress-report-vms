@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Progress Report VMS</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; width: 100%; background: #05070d; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; overflow: hidden; }
+    .app-frame { width: 100%; height: 100%; border: none; display: block; }
+    .splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: radial-gradient(circle at top, #172554, #05070d 70%); z-index: 20; transition: opacity 0.35s ease; }
+    .splash.hide { opacity: 0; pointer-events: none; }
+    .splash img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 18px 40px rgba(0,0,0,0.55); }
+    .splash h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.02em; }
+    .splash p { font-size: 0.85rem; color: #94a3b8; }
+    .offline { display: none; position: fixed; inset: 0; padding: 24px; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; background: #05070d; z-index: 10; }
+    .offline.show { display: flex; }
+    .offline button { padding: 10px 18px; border-radius: 10px; border: 0; background: #10b981; color: #052e16; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div id="splash" class="splash">
+    <img src="icons/logo.png" alt="Progress Report VMS Logo" />
+    <h1>Progress Report VMS</h1>
+    <p>Syncing live targets...</p>
+  </div>
+
+  <div id="offline" class="offline">
+    <img src="icons/logo.png" alt="Logo" style="width:76px;height:76px;border-radius:18px;" />
+    <h2>Connection Required</h2>
+    <p style="color:#94a3b8;max-width:320px;">Live cross-device sync needs internet access.</p>
+    <button onclick="location.reload()">Retry Sync</button>
+  </div>
+
+  <iframe
+    id="vmsFrame"
+    class="app-frame"
+    src="https://taupe-fox-6701a9.netlify.app/?id=e2617315-6f06-4490-b646-e239ea4370cc"
+    allow="clipboard-read; clipboard-write"
+  ></iframe>
+
+  <script>
+    const frame = document.getElementById('vmsFrame');
+    const splash = document.getElementById('splash');
+    const offline = document.getElementById('offline');
+    frame.addEventListener('load', () => {
+      splash.classList.add('hide');
+      setTimeout(() => splash.remove(), 400);
+    });
+    window.addEventListener('offline', () => offline.classList.add('show'));
+    window.addEventListener('online', () => { offline.classList.remove('show'); frame.src = frame.src; });
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

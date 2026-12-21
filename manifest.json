@@ -1,0 +1,25 @@
+{
+  "name": "Progress Report VMS",
+  "short_name": "Progress Report VMS",
+  "description": "Synced daily targets and progress report checklist app.",
+  "start_url": "https://taupe-fox-6701a9.netlify.app/?id=e2617315-6f06-4490-b646-e239ea4370cc",
+  "scope": "https://taupe-fox-6701a9.netlify.app/",
+  "display": "standalone",
+  "background_color": "#05070d",
+  "theme_color": "#1d4ed8",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
